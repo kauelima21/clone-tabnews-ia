@@ -33,3 +33,7 @@ jobs:
       - name: Verificar a formatação com Prettier
         if: ${{ !cancelled() && steps.instalacao.outcome == 'success' }}
         run: npm run format:check
+
+      - name: Executar os testes com Vitest
+        if: ${{ !cancelled() && steps.instalacao.outcome == 'success' }}
+        run: npm test
