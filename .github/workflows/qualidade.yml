@@ -34,6 +34,25 @@ jobs:
         if: ${{ !cancelled() && steps.instalacao.outcome == 'success' }}
         run: npm run format:check
 
+  testes:
+    name: Testes de integração com Vitest
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o código
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Configurar o Node.js
+        uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+        env:
+          HUSKY: "0"
+
       - name: Executar os testes com Vitest
-        if: ${{ !cancelled() && steps.instalacao.outcome == 'success' }}
         run: npm test
