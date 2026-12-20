@@ -4,15 +4,7 @@ Implementação do [tabnews.com.br](https://www.tabnews.com.br) para o [curso.de
 
 ## Banco de dados local
 
-Se ainda não tiver um `.env.development` na raiz do projeto, crie o arquivo com as variáveis abaixo e escolha uma senha para o banco local.
-
-```dotenv
-POSTGRES_HOST=127.0.0.1
-POSTGRES_PORT=5432
-POSTGRES_USER=tabnews
-POSTGRES_PASSWORD=escolha_uma_senha_local
-POSTGRES_DB=tabnews
-```
+O repositório já inclui o [`.env.development`](.env.development) com as credenciais compartilhadas do PostgreSQL para desenvolvimento local e testes. Não reutilize essas credenciais em produção.
 
 Com o Docker em execução, inicie o PostgreSQL 19.0 na raiz do projeto.
 
