@@ -54,5 +54,16 @@ jobs:
         env:
           HUSKY: "0"
 
+      - name: Iniciar o PostgreSQL para os testes E2E
+        run: |
+          cat > .env.development <<EOF
+          POSTGRES_HOST=127.0.0.1
+          POSTGRES_PORT=5432
+          POSTGRES_USER=tabnews
+          POSTGRES_PASSWORD=$(openssl rand -hex 24)
+          POSTGRES_DB=tabnews
+          EOF
+          docker compose --env-file .env.development up -d --wait
+
       - name: Executar os testes com Vitest
         run: npm test
