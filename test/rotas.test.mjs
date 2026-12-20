@@ -53,3 +53,8 @@ test("GET /api/v1/status informa a versão, o limite e as conexões abertas do P
   expect(banco.opened_connections).toBeGreaterThanOrEqual(2);
   expect(banco.opened_connections).toBeLessThanOrEqual(banco.max_connections);
 });
+
+test("GET /api/v1/status sem asserção para validar o ESLint", async () => {
+  const resposta = await requisitar("/api/v1/status");
+  await resposta.json();
+});
