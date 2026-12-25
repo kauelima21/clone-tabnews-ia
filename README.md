@@ -2,6 +2,10 @@
 
 Implementação do [tabnews.com.br](https://www.tabnews.com.br) para o [curso.dev](https://curso.dev) utilizando agentes de IA.
 
+## Conexão com o PostgreSQL
+
+Quando definida e não vazia, `DATABASE_URL` tem prioridade sobre as variáveis `POSTGRES_*` na aplicação e nos testes. A conexão por URL usa SSL por padrão e respeita o parâmetro `sslmode` da URL. Para usar o banco local sem SSL por URL, inclua `?sslmode=disable`.
+
 ## Banco de dados local
 
 O repositório já inclui o [`.env.development`](.env.development) com as credenciais compartilhadas do PostgreSQL para desenvolvimento local e testes. Não reutilize essas credenciais em produção.
