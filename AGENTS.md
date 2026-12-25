@@ -24,6 +24,14 @@ npm run format        # formata os arquivos com o Prettier
 npm run format:check  # verifica a formatação sem alterar arquivos
 ```
 
+## GitHub Flow
+
+Siga o GitHub Flow em toda alteração, inclusive na documentação.
+
+1. Antes de começar, volte para a `main` com `git switch main` e atualize-a com `git pull --ff-only origin main`. Crie a branch de trabalho a partir dessa `main` atualizada.
+2. Faça os commits na branch de trabalho, publique-a no `origin` e abra um pull request para a `main`. Aguarde todas as verificações do CI passarem antes do merge.
+3. Após confirmar o merge, volte para a `main` e atualize-a novamente. Exclua a branch de trabalho local. Se ela ainda existir no `origin`, exclua também a branch remota.
+
 ## Convenções
 
 - Idioma: interface, comentários e mensagens de commit em português (pt-BR)
