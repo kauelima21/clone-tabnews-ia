@@ -54,5 +54,8 @@ jobs:
         env:
           HUSKY: "0"
 
+      - name: Iniciar o PostgreSQL para os testes E2E
+        run: docker compose --env-file .env.development up -d --wait
+
       - name: Executar os testes com Vitest
         run: npm test
